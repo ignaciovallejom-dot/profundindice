@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Índice PROFUND | Versión fiel al artículo original</title>
+  <meta name="description" content="Calculadora del índice PROFUND revisada frente al artículo original de 2011, con variables, pesos, estratificación y notas de fidelidad metodológica." />
+  <meta property="og:title" content="Índice PROFUND | Versión fiel al artículo original" />
+  <meta property="og:description" content="Calculadora web revisada frente al artículo original del índice PROFUND." />
+  <meta name="theme-color" content="#f7f6f2" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500,700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --color-bg:#f7f6f2; --color-surface:#f9f8f5; --color-surface-2:#fbfbf9; --color-surface-offset:#f3f0ec;
+      --color-divider:#dcd9d5; --color-text:#28251d; --color-text-muted:#66645f; --color-text-inverse:#f9f8f4;
+      --color-primary:#01696f; --color-primary-hover:#0c4e54; --color-primary-highlight:#d6e4e1;
+      --color-warning:#964219; --color-success:#437a22; --color-danger:#8d2442;
+      --shadow-sm:0 1px 2px rgba(24,22,18,.05); --shadow-md:0 10px 30px rgba(24,22,18,.08); --shadow-lg:0 20px 60px rgba(24,22,18,.12);
+      --radius-sm:.5rem; --radius-md:.85rem; --radius-lg:1.2rem; --radius-xl:1.6rem;
+      --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem; --space-12:3rem; --space-16:4rem;
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem); --text-sm:clamp(.875rem,.8rem + .35vw,1rem); --text-base:clamp(1rem,.95rem + .25vw,1.08rem); --text-lg:clamp(1.125rem,1rem + .7vw,1.45rem); --text-xl:clamp(1.5rem,1.2rem + 1vw,2.1rem); --text-2xl:clamp(2rem,1.4rem + 2vw,3.2rem);
+      --font-body:'Satoshi', Inter, sans-serif; --font-display:'Boska', Georgia, serif; --content-wide:1200px; --transition:180ms cubic-bezier(.16,1,.3,1);
+    }
+    [data-theme="dark"] {
+      --color-bg:#171614; --color-surface:#1c1b19; --color-surface-2:#201f1d; --color-surface-offset:#23211f;
+      --color-divider:#2a2926; --color-text:#d8d5cf; --color-text-muted:#a19d95; --color-text-inverse:#211f1d;
+      --color-primary:#4f98a3; --color-primary-hover:#68acb6; --color-primary-highlight:#2b3738;
+      --color-warning:#c17a53; --color-success:#78b356; --color-danger:#eb87a6;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.18); --shadow-md:0 10px 30px rgba(0,0,0,.28); --shadow-lg:0 20px 60px rgba(0,0,0,.36);
+    }
+    *,:before,:after{box-sizing:border-box} html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{margin:0;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    a{color:inherit} img,svg{display:block;max-width:100%} button,input{font:inherit} button{cursor:pointer}
+    .skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:1rem;top:1rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.75rem 1rem;border-radius:var(--radius-sm);z-index:100}
+    .site-shell{max-width:var(--content-wide);margin:0 auto;padding:0 var(--space-4)}
+    .header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--color-bg) 88%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--color-text) 10%, transparent)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) 0}
+    .brand{display:flex;align-items:center;gap:.9rem;text-decoration:none}
+    .brand-mark{width:42px;height:42px;padding:.55rem;border-radius:14px;background:linear-gradient(135deg,var(--color-primary-highlight),transparent),var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);box-shadow:var(--shadow-sm)}
+    .brand-wording strong{display:block;font-size:var(--text-sm);letter-spacing:.02em}.brand-wording span{display:block;font-size:var(--text-xs);color:var(--color-text-muted)}
+    .header-actions{display:flex;align-items:center;gap:.75rem}.ghost-btn,.primary-btn{border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);background:var(--color-surface);color:var(--color-text);padding:.8rem 1rem;border-radius:999px;text-decoration:none;transition:all var(--transition)}
+    .primary-btn{background:var(--color-primary);color:var(--color-text-inverse);border-color:transparent}.ghost-btn:hover,.ghost-btn:focus-visible{background:var(--color-surface-offset)}.primary-btn:hover,.primary-btn:focus-visible{background:var(--color-primary-hover)}
+    .theme-toggle{width:46px;height:46px;border-radius:999px;border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);background:var(--color-surface);display:grid;place-items:center}
+    main{padding:clamp(2rem,3vw,3rem) 0 4rem}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-8);align-items:end;padding:clamp(2rem,5vw,5rem) 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .75rem;border-radius:999px;background:var(--color-primary-highlight);color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    h1{margin:.8rem 0 1rem;font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.02;letter-spacing:-.02em;max-width:13ch}.hero p{max-width:64ch;color:var(--color-text-muted);margin:0}
+    .hero-card,.panel,.score-card,.source-card,.note-card{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)}
+    .hero-card,.panel,.score-card,.source-card,.note-card{padding:var(--space-6)}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}.stat{padding:var(--space-4);background:var(--color-surface-2);border-radius:var(--radius-lg);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent)}
+    .stat strong{display:block;font-size:var(--text-lg)} .stat span{display:block;color:var(--color-text-muted);font-size:var(--text-xs)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:var(--space-8);align-items:start}.section-head{display:flex;justify-content:space-between;gap:1rem;align-items:end;margin-bottom:var(--space-6)}
+    .section-head h2{margin:0;font-size:var(--text-xl);line-height:1.1}.section-head p{margin:0;color:var(--color-text-muted);max-width:58ch}
+    .criteria-list{display:grid;gap:var(--space-4)} .criterion{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-4);align-items:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent)}
+    .criterion input{margin-top:.25rem;inline-size:1.1rem;block-size:1.1rem;accent-color:var(--color-primary)} .criterion h3{margin:0 0 .2rem;font-size:1rem} .criterion p{margin:0;color:var(--color-text-muted);font-size:var(--text-sm)}
+    .points{white-space:nowrap;font-weight:700;color:var(--color-primary);background:var(--color-primary-highlight);padding:.35rem .65rem;border-radius:999px;font-size:var(--text-xs)}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:var(--space-6)} .reset-btn{background:transparent;color:var(--color-text-muted);border:1px solid color-mix(in srgb,var(--color-text) 12%, transparent);padding:.9rem 1.1rem;border-radius:999px}
+    .score-card{position:sticky;top:6rem;display:grid;gap:var(--space-5)} .score-kicker{font-size:var(--text-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-muted)} .score-number{font-size:clamp(3rem,8vw,5rem);line-height:.95;font-weight:700;letter-spacing:-.04em}
+    .risk-badge{display:inline-flex;align-items:center;justify-content:center;padding:.55rem .85rem;border-radius:999px;font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .risk-low{background:color-mix(in srgb,var(--color-success) 18%, transparent);color:var(--color-success)} .risk-medium{background:color-mix(in srgb,var(--color-primary) 18%, transparent);color:var(--color-primary)} .risk-high{background:color-mix(in srgb,var(--color-warning) 18%, transparent);color:var(--color-warning)} .risk-very-high{background:color-mix(in srgb,var(--color-danger) 18%, transparent);color:var(--color-danger)}
+    .score-note,.footnote,.note-card p,.fidelity p{color:var(--color-text-muted);font-size:var(--text-sm)} .bands{display:grid;gap:.6rem} .band{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-radius:var(--radius-md);background:var(--color-surface-2);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent);font-size:var(--text-sm)} .band.active{border-color:color-mix(in srgb,var(--color-primary) 40%, transparent);background:color-mix(in srgb,var(--color-primary-highlight) 55%, var(--color-surface-2))}
+    .summary-list{display:grid;gap:.6rem;padding:0;margin:0;list-style:none}.summary-list li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--color-divider);font-size:var(--text-sm)}.summary-list li:last-child{border-bottom:0}
+    .note-grid,.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-6)} .note-card h3,.source-card h3{margin:0 0 .45rem;font-size:1rem} .source-card p{margin:0 0 .8rem;color:var(--color-text-muted);font-size:var(--text-sm)} .source-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--color-primary);font-weight:700;text-decoration:none}
+    .fidelity{margin-top:var(--space-8);padding:var(--space-5);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-primary) 8%, var(--color-surface));border:1px solid color-mix(in srgb,var(--color-primary) 18%, transparent)} .fidelity h2,.disclaimer h2{margin:0 0 .5rem;font-size:var(--text-lg)}
+    .disclaimer{margin-top:var(--space-5);padding:var(--space-5);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-warning) 10%, var(--color-surface));border:1px solid color-mix(in srgb,var(--color-warning) 18%, transparent)} .disclaimer p{margin:0;color:var(--color-text-muted)}
+    footer{padding:var(--space-10) 0 var(--space-16);color:var(--color-text-muted);font-size:var(--text-sm)}
+    @media (max-width: 980px){.hero,.layout,.note-grid,.source-grid{grid-template-columns:1fr}.score-card{position:static}h1{max-width:none}}
+    @media (max-width: 640px){.header-inner{align-items:flex-start;flex-direction:column}.header-actions{width:100%;justify-content:space-between}.criterion{grid-template-columns:auto 1fr}.points{grid-column:2;justify-self:start}.stat-grid{grid-template-columns:1fr}.actions{flex-direction:column}.ghost-btn,.primary-btn,.reset-btn{width:100%;justify-content:center;text-align:center}}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="header">
+    <div class="site-shell header-inner">
+      <a class="brand" href="#top" aria-label="Ir al inicio">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 34V14.5C10 12.8431 11.3431 11.5 13 11.5H22.5C29.9558 11.5 36 17.5442 36 25C36 32.4558 29.9558 38.5 22.5 38.5H13C11.3431 38.5 10 37.1569 10 35.5V34Z" stroke="currentColor" stroke-width="3"/>
+            <path d="M17 18.5H22.5C26.0899 18.5 29 21.4101 29 25C29 28.5899 26.0899 31.5 22.5 31.5H17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-wording">
+          <strong>Índice PROFUND</strong>
+          <span>Versión revisada frente al artículo original de 2011</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="ghost-btn" href="#fuentes">Fuentes</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="site-shell">
+    <section class="hero" id="top">
+      <div>
+        <span class="eyebrow">Polypathological patients</span>
+        <h1>Calculadora del índice PROFUND fiel al artículo original</h1>
+        <p>Esta versión se ha ajustado al paper original “Development of a new predictive model for polypathological patients. The PROFUND index” y conserva las 9 variables, los pesos publicados y la estratificación exacta de riesgo a 12 meses descrita por Bernabeu-Wittel y colaboradores.</p>
+      </div>
+      <aside class="hero-card" aria-label="Resumen del instrumento">
+        <div class="stat-grid">
+          <div class="stat"><strong>9</strong><span>Predictores independientes</span></div>
+          <div class="stat"><strong>0–20</strong><span>Rango observado en la cohorte del artículo</span></div>
+          <div class="stat"><strong>4</strong><span>Grupos de riesgo publicados</span></div>
+          <div class="stat"><strong>12 meses</strong><span>Horizonte pronóstico del modelo</span></div>
+        </div>
+        <p class="footnote">La suma teórica de pesos puede alcanzar 30 puntos, pero el artículo reporta un rango observado de 0 a 20 en la cohorte analizada.</p>
+      </aside>
+    </section>
+
+    <section class="note-grid" aria-label="Notas metodológicas">
+      <article class="note-card">
+        <h3>Ámbito de aplicación</h3>
+        <p>El modelo se desarrolló en pacientes pluripatológicos atendidos en áreas hospitalarias de Medicina Interna y Geriatría, incluyendo alta hospitalaria, consultas y hospitalización a domicilio. No debe presentarse como una regla universal para cualquier población con multimorbilidad.</p>
+      </article>
+      <article class="note-card">
+        <h3>Definición del resultado</h3>
+        <p>El índice estima riesgo de mortalidad a 1 año y no fue construido para predecir reingreso, complejidad social aislada ni decisiones terapéuticas concretas sin integración clínica adicional.</p>
+      </article>
+    </section>
+
+    <section class="layout" aria-label="Calculadora y resultado" style="margin-top:var(--space-8)">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Variables del modelo original</h2>
+            <p>Marca solo las variables definidas en la publicación original. La calculadora suma los pesos exactos del modelo multivariante y clasifica el resultado según los cuatro estratos usados en el artículo.</p>
+          </div>
+        </div>
+
+        <form id="profund-form" class="criteria-list">
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="Edad ≥85 años" />
+            <span>
+              <h3>Edad ≥85 años</h3>
+              <p>Variable demográfica incluida como predictor independiente en el modelo final.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="6" data-label="Neoplasia activa" />
+            <span>
+              <h3>Neoplasia activa</h3>
+              <p>La tabla multivariante del artículo la recoge como “active neoplasia”.</p>
+            </span>
+            <span class="points">+6 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="Demencia" />
+            <span>
+              <h3>Demencia</h3>
+              <p>Se corresponde con la variable “dementia” del modelo final.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="Clase funcional III-IV NYHA y/o MRC" />
+            <span>
+              <h3>Clase funcional III–IV NYHA y/o MRC</h3>
+              <p>El artículo usa la combinación “III–IV functional class on NYHA and/or MRC”.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="Delirio durante el último ingreso hospitalario" />
+            <span>
+              <h3>Delirio durante el último ingreso hospitalario</h3>
+              <p>En la publicación aparece como “delirium during last hospital admission”.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="Hemoglobina <10 g/dl" />
+            <span>
+              <h3>Hemoglobina &lt;10 g/dl</h3>
+              <p>Variable analítica recogida en el paper como “hemoglobinemia &lt;10 g/dl”.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="4" data-label="Barthel <60 puntos" />
+            <span>
+              <h3>Barthel &lt;60 puntos</h3>
+              <p>El modelo final emplea el índice de Barthel global, no sus dimensiones por separado.</p>
+            </span>
+            <span class="points">+4 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="2" data-label="Sin cuidador o cuidador distinto del cónyuge" />
+            <span>
+              <h3>Sin cuidador o cuidador distinto del cónyuge</h3>
+              <p>Componente sociofamiliar con el literal “No caregiver or caregiver other than spouse”.</p>
+            </span>
+            <span class="points">+2 puntos</span>
+          </label>
+
+          <label class="criterion">
+            <input type="checkbox" data-points="3" data-label="≥4 hospitalizaciones en los últimos 12 meses" />
+            <span>
+              <h3>≥4 hospitalizaciones en los últimos 12 meses</h3>
+              <p>El artículo lo define como “≥4 hospital admissions in last 12 months”.</p>
+            </span>
+            <span class="points">+3 puntos</span>
+          </label>
+
+          <div class="actions">
+            <button class="primary-btn" type="button" id="copy-result">Copiar resultado</button>
+            <button class="reset-btn" type="reset">Reiniciar selección</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="score-card" aria-live="polite">
+        <span class="score-kicker">Resultado actual</span>
+        <div class="score-number" id="score">0</div>
+        <div id="riskBadge" class="risk-badge risk-low">Riesgo bajo</div>
+        <p class="score-note" id="riskText">Puntuación inicial sin variables marcadas.</p>
+
+        <div>
+          <h2 style="margin:0 0 .8rem;font-size:var(--text-lg)">Grupos publicados</h2>
+          <div class="bands" id="bands">
+            <div class="band active" data-band="low"><span>0–2 puntos</span><strong>Bajo</strong></div>
+            <div class="band" data-band="medium"><span>3–6 puntos</span><strong>Medio</strong></div>
+            <div class="band" data-band="high"><span>7–10 puntos</span><strong>Alto</strong></div>
+            <div class="band" data-band="very-high"><span>≥11 puntos</span><strong>Muy alto</strong></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="margin:0 0 .8rem;font-size:var(--text-lg)">Variables activas</h2>
+          <ul class="summary-list" id="summaryList">
+            <li><span>Ninguna seleccionada</span><strong>0</strong></li>
+          </ul>
+        </div>
+
+        <div class="fidelity">
+          <h2>Nota de fidelidad</h2>
+          <p>El artículo informa que los pacientes asignados tuvieron puntuaciones en un rango observado de 0–20, aunque la suma teórica de los pesos del modelo puede llegar a 30. Esta calculadora conserva los pesos originales y mantiene la estratificación exacta del artículo: 0–2, 3–6, 7–10 y ≥11 puntos.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" id="fuentes" style="margin-top:var(--space-8)">
+      <div class="section-head">
+        <div>
+          <h2>Fuentes y trazabilidad</h2>
+          <p>La calculadora se ha corregido utilizando el artículo original como referencia principal y manteniendo enlaces complementarios útiles para documentación del repositorio.</p>
+        </div>
+      </div>
+      <div class="source-grid">
+        <article class="source-card">
+          <h3>Artículo original</h3>
+          <p>Bernabeu-Wittel M, et al. European Journal of Internal Medicine 2011;22:311–317. Es la referencia principal para variables, pesos, grupos de riesgo y alcance del modelo.</p>
+          <a class="source-link" href="https://doi.org/10.1016/j.ejim.2010.11.012" target="_blank" rel="noopener noreferrer">Abrir DOI</a>
+        </article>
+        <article class="source-card">
+          <h3>Proyecto PROFUND de la SEMI</h3>
+          <p>Enlace institucional útil para contextualizar el proyecto de pluripatología dentro de la SEMI.</p>
+          <a class="source-link" href="https://www.fesemi.org/grupos/cronicidad-pluripatologia/proyectos/estudio-profund" target="_blank" rel="noopener noreferrer">Abrir sitio de la SEMI</a>
+        </article>
+        <article class="source-card">
+          <h3>Artículo abierto complementario</h3>
+          <p>Sirve como contraste rápido de acceso abierto, pero en esta versión no sustituye al artículo original como fuente de referencia metodológica.</p>
+          <a class="source-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8765382/" target="_blank" rel="noopener noreferrer">Abrir artículo en PMC</a>
+        </article>
+        <article class="source-card">
+          <h3>Limitación de aplicabilidad</h3>
+          <p>El propio artículo señala que el índice se desarrolló en pacientes pluripatológicos hospitalarios y que su extrapolación a atención primaria requiere validación adicional.</p>
+          <a class="source-link" href="https://doi.org/10.1016/j.ejim.2010.11.012" target="_blank" rel="noopener noreferrer">Ver fuente original</a>
+        </article>
+      </div>
+
+      <div class="disclaimer">
+        <h2>Uso responsable</h2>
+        <p>Esta herramienta resume un modelo pronóstico a 12 meses y debe utilizarse como apoyo a la valoración clínica integral. No sustituye el juicio profesional, la contextualización del caso ni la deliberación compartida con paciente y familia.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-shell">
+    Página estática en HTML, CSS y JavaScript nativo, preparada para GitHub Pages y corregida frente al artículo original del índice PROFUND.
+  </footer>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      function paintToggle(){
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      }
+      root.setAttribute('data-theme', theme); paintToggle();
+      toggle.addEventListener('click', function(){ theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); paintToggle(); });
+
+      const checkboxes = Array.from(document.querySelectorAll('#profund-form input[type="checkbox"]'));
+      const scoreEl = document.getElementById('score');
+      const riskBadge = document.getElementById('riskBadge');
+      const riskText = document.getElementById('riskText');
+      const summaryList = document.getElementById('summaryList');
+      const bands = Array.from(document.querySelectorAll('.band'));
+      const copyButton = document.getElementById('copy-result');
+      const form = document.getElementById('profund-form');
+
+      function classify(score){
+        if(score <= 2) return {key:'low', label:'Riesgo bajo', detail:'Grupo publicado 0–2 puntos.'};
+        if(score <= 6) return {key:'medium', label:'Riesgo medio', detail:'Grupo publicado 3–6 puntos.'};
+        if(score <= 10) return {key:'high', label:'Riesgo alto', detail:'Grupo publicado 7–10 puntos.'};
+        return {key:'very-high', label:'Riesgo muy alto', detail:'Grupo publicado ≥11 puntos.'};
+      }
+
+      function render(){
+        const selected = checkboxes.filter(c => c.checked).map(c => ({label:c.dataset.label, points:Number(c.dataset.points)}));
+        const total = selected.reduce((sum, item) => sum + item.points, 0);
+        const risk = classify(total);
+        scoreEl.textContent = total;
+        riskBadge.textContent = risk.label;
+        riskBadge.className = 'risk-badge ' + ({low:'risk-low', medium:'risk-medium', high:'risk-high', 'very-high':'risk-very-high'}[risk.key]);
+        riskText.textContent = selected.length ? `${risk.detail} ${selected.length} variable(s) marcada(s).` : 'Puntuación inicial sin variables marcadas.';
+        bands.forEach(b => b.classList.toggle('active', b.dataset.band === risk.key));
+        summaryList.innerHTML = selected.length === 0
+          ? '<li><span>Ninguna seleccionada</span><strong>0</strong></li>'
+          : selected.map(item => `<li><span>${item.label}</span><strong>+${item.points}</strong></li>`).join('');
+      }
+
+      checkboxes.forEach(c => c.addEventListener('change', render));
+      form.addEventListener('reset', () => setTimeout(render, 0));
+      copyButton.addEventListener('click', async function(){
+        const selected = checkboxes.filter(c => c.checked).map(c => `${c.dataset.label} (+${c.dataset.points})`);
+        const total = Number(scoreEl.textContent);
+        const risk = riskBadge.textContent;
+        const text = `Índice PROFUND (versión fiel al artículo original)\nPuntuación total: ${total}\nCategoría: ${risk}\nVariables: ${selected.length ? selected.join('; ') : 'ninguna seleccionada'}\nReferencia principal: Bernabeu-Wittel et al. Eur J Intern Med 2011;22:311-317\nDOI: 10.1016/j.ejim.2010.11.012`;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyButton.textContent = 'Resultado copiado';
+          setTimeout(() => copyButton.textContent = 'Copiar resultado', 1600);
+        } catch(e) {
+          copyButton.textContent = 'No se pudo copiar';
+          setTimeout(() => copyButton.textContent = 'Copiar resultado', 1600);
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
